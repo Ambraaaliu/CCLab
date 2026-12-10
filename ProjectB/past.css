@@ -81,7 +81,6 @@ img {
     left: 0;
     top: calc(35% + 50px);
     z-index: 10;
-    pointer-events: none;
 }
 
 .sticker img {
@@ -89,12 +88,6 @@ img {
     display: block;
     width: 100%;
     transform: none;
-}
-
-.sticker-link {
-    position: absolute;
-    inset: 13% 10%;
-    pointer-events: auto;
 }
 
 @media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
