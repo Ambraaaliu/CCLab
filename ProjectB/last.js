@@ -4,6 +4,17 @@ let pixelArray = [];
 function setup() {
   let canvas = createCanvas(windowWidth, windowHeight);
   canvas.parent("back-container");
+  buildGrid();
+}
+
+function windowResized() {
+  if (!matchMedia("(max-width: 767px), (max-height: 500px) and (pointer: coarse)").matches) return;
+  resizeCanvas(windowWidth, windowHeight, true);
+  buildGrid();
+}
+
+function buildGrid() {
+  pixelArray = [];
   let columns = width / pixelSize;
   let rows = height / pixelSize;
   for (let i = 0; i < rows; i++) {
