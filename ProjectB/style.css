@@ -432,6 +432,170 @@ p2{
     /* text-indent: -9999px; */   
 }
 
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+    body {
+        margin: 0;
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    #blocks-container, #back-container {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    #first {
+        inset: 0;
+        display: grid;
+        place-items: center;
+        width: auto;
+        height: auto;
+    }
+
+    .loading {
+        top: auto;
+        left: auto;
+        max-width: calc(100% - 2rem);
+        padding: 0.5rem;
+        font-size: clamp(2rem, 10vw, 3.125rem);
+    }
+
+    .image-container {
+        --scene-width: min(100vw, 145svh);
+        width: var(--scene-width);
+        height: calc(var(--scene-width) * 0.85);
+        position: absolute;
+        pointer-events: none;
+    }
+
+    .image-container img {
+        animation-name: mobile-appear;
+        max-width: 100%;
+    }
+
+    @keyframes mobile-appear {
+        from { opacity: 0; }
+    }
+
+    .image-1 { height: 57%; left: 0; }
+    .image-2 { height: 80%; left: 8%; bottom: 12%; }
+    .image-3 { height: 56%; left: 0; }
+    .image-4 { height: 39%; left: 32%; }
+    .image-5 { height: 52%; left: 24%; }
+
+    main {
+        position: relative;
+        z-index: 4;
+        width: min(100vw, 145svh);
+    }
+
+    h1 {
+        margin-left: 53%;
+        margin-right: 0.5rem;
+        font-size: clamp(1.75rem, min(10vw, 14svh), 4rem);
+        animation: none;
+    }
+
+    .activate-btn {
+        position: relative;
+        bottom: auto;
+        margin: 0.75rem auto 0;
+        height: 45px;
+        max-width: 100%;
+    }
+
+    body:has(.introVideo, .futureVideo) {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .introVideo, .futureVideo, .videoControls, .finalControls {
+        position: static;
+    }
+
+    .introVideo, .futureVideo {
+        width: min(calc(100% - 2rem), 115svh);
+    }
+
+    .introVideo video, .futureVideo video {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .goBtn, .finalBtn {
+        width: 91px;
+        height: 45px;
+    }
+
+    body:has(.realTitle) {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.75rem, 4svh, 1.75rem) 1rem;
+        align-content: center;
+        padding-inline: 1rem;
+        background: white;
+    }
+
+    body > embed {
+        position: absolute;
+        width: 0;
+        height: 0;
+    }
+
+    header {
+        grid-column: 1 / -1;
+    }
+
+    .realTitle {
+        position: relative;
+        inset: auto;
+        height: auto;
+    }
+
+    .realTitle h3 {
+        font-size: clamp(1.125rem, min(7.5vw, 11svh), 2.75rem);
+        -webkit-text-stroke-width: 1px;
+    }
+
+    .realTitle h4 {
+        font-size: clamp(1rem, min(4.5vw, 7svh), 1.5rem);
+    }
+
+    .present, .past {
+        display: grid;
+        width: min(100%, 43svh);
+        margin-inline: auto;
+        aspect-ratio: 4 / 5;
+        grid-template-rows: minmax(0, 1fr) 44px;
+        justify-items: center;
+        align-items: center;
+        text-decoration: none;
+    }
+
+    .present img, .past img {
+        grid-area: 1 / 1;
+        position: relative;
+        inset: auto;
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+        object-fit: contain;
+        z-index: auto;
+    }
+
+    .present img.presentMainPic { width: 82%; }
+    .past img.pastMainPic { z-index: 1; }
+    .past img.pastpop { z-index: 2; }
+
+    .present p1, .past p2 {
+        grid-area: 2 / 1;
+        position: static;
+        font-size: clamp(1.25rem, 5vw, 1.75rem);
+    }
+}
+
 /* present.html */
 /*   
 #fullpage-container {
@@ -477,4 +641,3 @@ canvas {
 
 
   
-

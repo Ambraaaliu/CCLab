@@ -33,6 +33,42 @@ body {
     z-index: 2;
 }
 
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+    body {
+        margin: 0;
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    body > embed {
+        position: absolute;
+        width: 0;
+        height: 0;
+    }
+
+    #wholeScreen {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        touch-action: none;
+    }
+
+    .NextPage {
+        position: fixed;
+        inset: auto 1rem 1rem auto;
+        display: flex;
+        gap: 0.5rem;
+        z-index: 2;
+    }
+
+    .NextPage a {
+        position: static;
+        width: 91px;
+        height: 45px;
+    }
+}
+
 /* #fullpage-container {
     position: relative;
     width: 100%;

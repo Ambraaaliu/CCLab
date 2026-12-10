@@ -23,3 +23,31 @@
     top:0;
     left:53%;
   }
+
+  @media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+    body {
+      margin: 0;
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    body > embed {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+
+    #back-container {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    h1 {
+      inset: 1rem 1rem auto auto;
+      max-width: min(78vw, 13ch);
+      font-size: clamp(2.25rem, min(12vw, 15svh), 5rem);
+      z-index: 1;
+    }
+  }
