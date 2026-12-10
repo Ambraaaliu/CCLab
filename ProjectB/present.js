@@ -33,7 +33,7 @@ function setup() {
 }
 
 function windowResized() {
-  if (compactScene.matches) resizeCanvas(windowWidth, windowHeight);
+  resizeCanvas(windowWidth, windowHeight);
 }
 
 function draw() {
