@@ -8,7 +8,6 @@ function setup() {
 }
 
 function windowResized() {
-  if (!matchMedia("(max-width: 767px), (max-height: 500px) and (pointer: coarse)").matches) return;
   resizeCanvas(windowWidth, windowHeight, true);
   buildGrid();
 }
