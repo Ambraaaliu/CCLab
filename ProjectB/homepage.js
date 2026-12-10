@@ -4,6 +4,16 @@ let pixelArray = [];
 function setup() {
   let canvas = createCanvas(windowWidth, windowHeight);
   canvas.parent("blocks-container");
+  buildGrid();
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight, true);
+  buildGrid();
+}
+
+function buildGrid() {
+  pixelArray = [];
   let columns = width / pixelSize;
   let rows = height / pixelSize;
   for (let i = 0; i < rows; i++) {
@@ -43,6 +53,4 @@ class Pixel {
     this.y += random(-1, 1);
   }
 }
-
-
 

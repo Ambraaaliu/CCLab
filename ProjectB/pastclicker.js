@@ -6,6 +6,30 @@ const images=[
 ]
 
 let i = 0
+const sticker = document.querySelector(".sticker")
+const stickerImage = sticker.querySelector("img")
+let stickerPixels
+
+function hitsSticker(event) {
+    const { naturalWidth, naturalHeight } = stickerImage
+    if (!stickerImage.complete || !naturalWidth) return false
+
+    const { left, top, width, height } = stickerImage.getBoundingClientRect()
+    const x = Math.floor((event.clientX - left) * naturalWidth / width)
+    const y = Math.floor((event.clientY - top) * naturalHeight / height)
+    if (x < 0 || x >= naturalWidth || y < 0 || y >= naturalHeight) return false
+
+    if (!stickerPixels) {
+        const canvas = document.createElement("canvas")
+        canvas.width = naturalWidth
+        canvas.height = naturalHeight
+        const context = canvas.getContext("2d")
+        context.drawImage(stickerImage, 0, 0)
+        stickerPixels = context.getImageData(0, 0, naturalWidth, naturalHeight).data
+    }
+
+    return stickerPixels[(y * naturalWidth + x) * 4 + 3] > 0
+}
 
 function placeImage(x, y) {
     const nextSrc = images[i]
@@ -30,12 +54,13 @@ function placeImage(x, y) {
   }
   
   document.addEventListener("click", function (event) {
-    event.preventDefault()
-    placeImage(event.pageX, event.pageY)
-  })
-  
-  document.addEventListener("touchend", function (event) {
-    event.preventDefault()
+    const control = event.target.closest("a, button, video")
+    if (control === sticker) {
+      if (event.detail === 0 || hitsSticker(event)) return
+      event.preventDefault()
+    } else if (control) {
+      return
+    }
     placeImage(event.pageX, event.pageY)
   })
   
